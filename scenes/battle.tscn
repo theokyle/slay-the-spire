@@ -1,11 +1,18 @@
-[gd_scene load_steps=5 format=3 uid="uid://chfqvch8wgsgw"]
+[gd_scene load_steps=10 format=3 uid="uid://chfqvch8wgsgw"]
 
 [ext_resource type="Texture2D" uid="uid://qawkehljnerj" path="res://assets/background.png" id="1_dn72j"]
+[ext_resource type="Texture2D" uid="uid://1u3b3hwqd8yh" path="res://assets/art/tile_0110.png" id="2_6vh42"]
 [ext_resource type="Script" uid="uid://doxtndhc5mgly" path="res://scripts/ui/hand.gd" id="2_p1qf1"]
 [ext_resource type="PackedScene" uid="uid://bcyn32x18j2va" path="res://scenes/card_ui/card_ui.tscn" id="2_th188"]
+[ext_resource type="PackedScene" uid="uid://dfvb8afakyuid" path="res://scenes/card_target_selector/card_target_selector.tscn" id="3_4k1nj"]
+[ext_resource type="Resource" uid="uid://jvs388423eg5" path="res://characters/warrior/cards/warrior_axe_attack.tres" id="4_lpir7"]
+[ext_resource type="Resource" uid="uid://coxen8d1kb704" path="res://characters/warrior/cards/warrior_block.tres" id="5_6vh42"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dn72j"]
 size = Vector2(1265.4656, 513.15186)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4k1nj"]
+size = Vector2(113, 118)
 
 [node name="Battle" type="Node2D"]
 
@@ -22,6 +29,21 @@ collision_layer = 2
 position = Vector2(643.36633, 241.93723)
 scale = Vector2(1.0136448, 0.9473328)
 shape = SubResource("RectangleShape2D_dn72j")
+
+[node name="Enemy" type="Area2D" parent="."]
+position = Vector2(1075, 292)
+collision_layer = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy"]
+position = Vector2(44.499996, 49.999996)
+scale = Vector2(6.5624995, 7.2499995)
+texture = ExtResource("2_6vh42")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy"]
+position = Vector2(46.5, 49)
+shape = SubResource("RectangleShape2D_4k1nj")
+
+[node name="CardTargetSelector" parent="." instance=ExtResource("3_4k1nj")]
 
 [node name="BattleUI" type="CanvasLayer" parent="." groups=["ui_layer"]]
 
@@ -43,9 +65,12 @@ script = ExtResource("2_p1qf1")
 
 [node name="CardUI" parent="BattleUI/Hand" instance=ExtResource("2_th188")]
 layout_mode = 2
+card = ExtResource("4_lpir7")
 
 [node name="CardUI2" parent="BattleUI/Hand" instance=ExtResource("2_th188")]
 layout_mode = 2
+card = ExtResource("4_lpir7")
 
 [node name="CardUI3" parent="BattleUI/Hand" instance=ExtResource("2_th188")]
 layout_mode = 2
+card = ExtResource("5_6vh42")
